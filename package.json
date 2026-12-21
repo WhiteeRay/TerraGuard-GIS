@@ -1,0 +1,19 @@
+{
+  "name": "terraguard-gis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --watch src/server/index.js",
+    "start": "node src/server/index.js",
+    "db:migrate": "node src/database/run.js migrate",
+    "db:seed": "node src/database/run.js seed",
+    "db:init": "node src/database/run.js init"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
