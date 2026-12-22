@@ -8,6 +8,8 @@ export async function api(path, options = {}) {
       signal: options.signal || controller.signal,
       ...(options.body ? { body: JSON.stringify(options.body) } : {})
     });
+    const isJson = response.headers.get('content-type')?.includes('application/json');
+    if (!isJson) throw new Error('The backend server is not available. Start it and try again.');
     const result = await response.json();
     if (!response.ok) throw new Error(result.error?.message || 'Could not load data.');
     return result;
